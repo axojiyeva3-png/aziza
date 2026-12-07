@@ -1,0 +1,23 @@
+name: Kunlik FB Ads hisobot
+
+on:
+  schedule:
+    # 04:00 UTC = 09:00 Toshkent vaqti. Boshqa vaqt kerak bo'lsa shu yerni o'zgartiring.
+    - cron: "0 4 * * *"
+  workflow_dispatch: {}   # "Run workflow" tugmasi bilan qo'lda sinash uchun
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hisobotni yuborish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_AD_ACCOUNT_IDS: ${{ secrets.META_AD_ACCOUNT_IDS }}
+        run: python bot.py
